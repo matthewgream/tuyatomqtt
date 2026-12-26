@@ -1,0 +1,16 @@
+[Unit]
+Description=tuyatomqtt - Tuya devices (plugs, switches) to MQTT and back, on the local network
+After=network-online.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/tuyatomqtt
+ExecStart=/opt/tuyatomqtt/.venv/bin/python -u /opt/tuyatomqtt/tuyatomqtt.py --config /etc/default/tuyatomqtt
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
